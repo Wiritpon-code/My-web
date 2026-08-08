@@ -1,0 +1,940 @@
+/* ==========================================================================
+   FAVORITE DASHBOARD UI/UX STYLES - DARK RED LUXURY THEME
+   ========================================================================== */
+
+/* Theme Variables for Favorite Dashboard */
+:root {
+    --fav-bg: #0d0e12;
+    --fav-sidebar-bg: #14151b;
+    --fav-card-bg: #191a22;
+    --fav-card-hover: #21232e;
+    --fav-red: #e50914;
+    --fav-red-hover: #ff1e27;
+    --fav-red-dark: #99060d;
+    --fav-text-main: #ffffff;
+    --fav-text-sub: #9e9ea7;
+    --fav-text-muted: #62626e;
+    --fav-border: rgba(255, 255, 255, 0.08);
+    --fav-radius-lg: 20px;
+    --fav-radius-md: 14px;
+    --fav-radius-sm: 8px;
+    --fav-font-heading: 'Orbitron', 'Inter', sans-serif;
+    --fav-font-body: 'Inter', 'Kanit', sans-serif;
+}
+
+/* Page wrapper & global reset for Favorite section */
+.app-container {
+    padding-top: 75px !important;
+}
+
+.fav-app-body {
+    background-color: var(--fav-bg);
+    color: var(--fav-text-main);
+    font-family: var(--fav-font-body);
+    min-height: 100vh;
+    padding: 10px 20px 40px;
+}
+
+.favorite-dashboard {
+    display: flex;
+    gap: 24px;
+    max-width: 1480px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ==========================================================================
+   1. LEFT SIDEBAR NAVIGATION
+   ========================================================================== */
+.fav-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--fav-sidebar-bg);
+    border: 1px solid var(--fav-border);
+    border-radius: var(--fav-radius-lg);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.fav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 24px;
+}
+
+.fav-brand-logo {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #ff1e27, #99060d);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-family: var(--fav-font-heading);
+    font-weight: 900;
+    font-size: 22px;
+    box-shadow: 0 6px 16px rgba(229, 9, 20, 0.4);
+}
+
+.fav-brand-title {
+    font-family: var(--fav-font-heading);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    color: #fff;
+}
+
+.fav-nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    margin-top: 10px;
+}
+
+.fav-nav-item a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 30px;
+    color: var(--fav-text-sub);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fav-nav-item a i {
+    font-size: 17px;
+    width: 20px;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.fav-nav-item a:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.fav-nav-item a:hover i {
+    transform: scale(1.15);
+}
+
+.fav-nav-item.active a {
+    background: linear-gradient(135deg, var(--fav-red), var(--fav-red-dark));
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(229, 9, 20, 0.35);
+}
+
+.fav-sidebar-bottom {
+    border-top: 1px solid var(--fav-border);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.fav-toggle-theme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--fav-border);
+    border-radius: 30px;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.fav-toggle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--fav-text-muted);
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.fav-toggle-btn.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+
+/* ==========================================================================
+   2. MAIN CONTENT CONTAINER & DASHBOARD GRID
+   ========================================================================== */
+.fav-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.fav-grid-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 24px;
+}
+
+/* Reusable Section Headers */
+.fav-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.fav-section-header h3 {
+    font-family: var(--fav-font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.fav-view-all {
+    color: var(--fav-red);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.fav-view-all:hover {
+    color: var(--fav-red-hover);
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   3. HERO & CATEGORY BANNERS WITH DIAGONAL RED SLASH
+   ========================================================================== */
+
+/* Top Hero Banner (FIND YOUR PASSION) */
+.fav-hero-banner {
+    position: relative;
+    border-radius: var(--fav-radius-lg);
+    overflow: hidden;
+    height: 260px;
+    background: #121319 url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px;
+    border: 1px solid var(--fav-border);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.fav-hero-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(13, 14, 18, 0.95) 0%, rgba(13, 14, 18, 0.7) 45%, transparent 100%);
+}
+
+.fav-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 340px;
+}
+
+.fav-hero-title {
+    font-family: var(--fav-font-heading);
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.fav-hero-title span {
+    color: var(--fav-red);
+}
+
+.fav-hero-desc {
+    font-size: 13px;
+    color: var(--fav-text-sub);
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.btn-fav-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--fav-red), var(--fav-red-dark));
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.4);
+    transition: all 0.25s ease;
+    width: fit-content;
+}
+
+.btn-fav-red:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(229, 9, 20, 0.6);
+    background: linear-gradient(135deg, var(--fav-red-hover), var(--fav-red));
+}
+
+.fav-hero-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+}
+
+.fav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transition: all 0.3s ease;
+}
+
+.fav-dot.active {
+    width: 22px;
+    border-radius: 10px;
+    background: var(--fav-red);
+}
+
+
+/* Category Banners (GAME, MOVIE, Vehicle) */
+.fav-cat-banner {
+    position: relative;
+    border-radius: var(--fav-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--fav-border);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 30px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Red Diagonal Wedge Cut Overlay */
+.fav-cat-banner::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(160deg, transparent 52%, rgba(180, 10, 20, 0.92) 52.5%, rgba(130, 5, 12, 0.96) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.fav-cat-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+.fav-cat-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.fav-cat-title {
+    font-family: var(--fav-font-heading);
+    font-size: 38px;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+}
+
+.btn-fav-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    margin-top: auto;
+    position: relative;
+    z-index: 3;
+    width: fit-content;
+}
+
+.btn-fav-outline:hover {
+    background: var(--fav-red);
+    border-color: var(--fav-red);
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Specific Banners Heights & Backgrounds */
+.banner-game {
+    height: 260px;
+    background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80');
+}
+
+.banner-movie {
+    height: 200px;
+    background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80');
+}
+
+.banner-vehicle {
+    height: 190px;
+    background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80');
+}
+
+.banner-vehicle-label {
+    position: absolute;
+    bottom: 20px;
+    right: 28px;
+    z-index: 3;
+    font-family: var(--fav-font-heading);
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+}
+
+
+/* ==========================================================================
+   4. MEDIA HORIZONTAL CARDS (TOP GAMES & POPULAR MOVIES)
+   ========================================================================== */
+.fav-media-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.fav-media-card {
+    background: var(--fav-card-bg);
+    border: 1px solid var(--fav-border);
+    border-radius: var(--fav-radius-md);
+    overflow: hidden;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.fav-media-card:hover {
+    transform: translateY(-4px);
+    background: var(--fav-card-hover);
+    border-color: rgba(229, 9, 20, 0.4);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+.fav-media-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+}
+
+.fav-media-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.fav-media-card:hover .fav-media-thumb img {
+    transform: scale(1.08);
+}
+
+.fav-media-info {
+    padding: 12px 14px;
+}
+
+.fav-media-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fav-media-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--fav-text-sub);
+}
+
+.fav-media-rating {
+    color: #ffb800;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   5. CATEGORIES ICON ROW & CONTINUE WATCHING CARDS
+   ========================================================================== */
+.fav-categories-card {
+    background: var(--fav-card-bg);
+    border: 1px solid var(--fav-border);
+    border-radius: var(--fav-radius-lg);
+    padding: 20px 24px;
+}
+
+.fav-categories-list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.fav-cat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--fav-text-sub);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fav-cat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--fav-border);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    color: #fff;
+    transition: all 0.25s ease;
+}
+
+.fav-cat-item:hover {
+    color: #fff;
+}
+
+.fav-cat-item:hover .fav-cat-icon {
+    background: var(--fav-red);
+    border-color: var(--fav-red);
+    box-shadow: 0 4px 14px rgba(229, 9, 20, 0.4);
+    transform: translateY(-2px);
+}
+
+.fav-cat-name {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* Continue Watching Progress Cards */
+.fav-watching-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.fav-watching-card {
+    background: var(--fav-card-bg);
+    border: 1px solid var(--fav-border);
+    border-radius: var(--fav-radius-md);
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.fav-watching-card:hover {
+    border-color: rgba(229, 9, 20, 0.4);
+    transform: translateY(-3px);
+}
+
+.fav-watching-thumb {
+    position: relative;
+    height: 120px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.fav-watching-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fav-play-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: grid;
+    place-items: center;
+    transition: background 0.3s ease;
+}
+
+.fav-play-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 14px;
+    padding-left: 2px;
+    transition: all 0.25s ease;
+}
+
+.fav-watching-card:hover .fav-play-btn {
+    background: var(--fav-red);
+    transform: scale(1.15);
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.6);
+}
+
+.fav-watching-info {
+    padding: 12px 14px 14px;
+}
+
+.fav-watching-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.fav-watching-sub {
+    font-size: 11px;
+    color: var(--fav-text-sub);
+    margin-bottom: 8px;
+}
+
+.fav-progress-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.fav-progress-fill {
+    height: 100%;
+    background: var(--fav-red);
+    border-radius: 2px;
+}
+
+
+/* ==========================================================================
+   6. RESPONSIVE DESIGN FOR TABLETS & MOBILE
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .favorite-dashboard {
+        flex-direction: column;
+    }
+
+    .fav-sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        padding: 16px 24px;
+    }
+
+    .fav-nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .fav-sidebar-bottom {
+        border-top: none;
+        padding-top: 0;
+    }
+
+    .fav-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .fav-media-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fav-watching-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fav-categories-list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* ==========================================================================
+   7. INTERACTIVE DETAIL MODAL & 3D CARD UNPACKING ANIMATION
+   ========================================================================== */
+
+/* Modal Backdrop Overlay */
+.fav-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(5, 6, 9, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.fav-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal Inner Container (Card slot opening expansion) */
+.fav-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    background: #14151d;
+    border: 1px solid rgba(229, 9, 20, 0.4);
+    border-radius: var(--fav-radius-lg);
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(229, 9, 20, 0.3);
+    transform: scale(0.5) rotateX(15deg) translateY(50px);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+}
+
+.fav-modal-overlay.active .fav-modal-card {
+    transform: scale(1) rotateX(0deg) translateY(0);
+    animation: favCardSlotExpand 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes favCardSlotExpand {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotateX(-20deg) translateY(80px);
+        box-shadow: 0 0 0 rgba(229, 9, 20, 0);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.02) rotateX(0deg) translateY(-5px);
+        box-shadow: 0 20px 80px rgba(229, 9, 20, 0.65), 0 0 45px rgba(229, 9, 20, 0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateX(0deg) translateY(0);
+        box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 30px rgba(229, 9, 20, 0.35);
+    }
+}
+
+/* Modal Header Image & Gradient Mask */
+.fav-modal-header {
+    position: relative;
+    height: 280px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.fav-modal-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fav-modal-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 21, 29, 0.2) 0%, rgba(20, 21, 29, 0.8) 60%, #14151d 100%);
+}
+
+/* Modal Close Button */
+.fav-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 16px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.fav-modal-close:hover {
+    background: var(--fav-red);
+    border-color: var(--fav-red);
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.6);
+}
+
+/* Modal Body Content */
+.fav-modal-body {
+    padding: 24px 30px 32px;
+    position: relative;
+    z-index: 2;
+    margin-top: -40px;
+}
+
+.fav-modal-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.fav-modal-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.fav-modal-badge.red {
+    background: rgba(229, 9, 20, 0.2);
+    border: 1px solid rgba(229, 9, 20, 0.5);
+    color: #ff3b44;
+}
+
+.fav-modal-badge.gold {
+    background: rgba(255, 184, 0, 0.15);
+    border: 1px solid rgba(255, 184, 0, 0.4);
+    color: #ffb800;
+}
+
+.fav-modal-title {
+    font-family: var(--fav-font-heading);
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.fav-modal-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--fav-text-sub);
+    margin-bottom: 24px;
+}
+
+/* Meta Data Grid inside Modal */
+.fav-modal-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--fav-radius-md);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+}
+
+.fav-stat-box {
+    text-align: center;
+}
+
+.fav-stat-box .label {
+    font-size: 11px;
+    color: var(--fav-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.fav-stat-box .val {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+}
+
+/* Modal Actions */
+.fav-modal-actions {
+    display: flex;
+    gap: 14px;
+}
+
+.fav-modal-actions .btn-fav-red,
+.fav-modal-actions .btn-fav-outline {
+    flex: 1;
+    justify-content: center;
+    padding: 13px 20px;
+    font-size: 14px;
+}
+
+/* Category Filter Item Active & Animation state */
+.fav-cat-item.active .fav-cat-icon {
+    background: var(--fav-red);
+    border-color: var(--fav-red);
+    box-shadow: 0 6px 18px rgba(229, 9, 20, 0.5);
+    transform: translateY(-2px);
+}
+
+.fav-cat-item.active .fav-cat-name {
+    color: #fff;
+    font-weight: 700;
+}
+
+.fav-card-hidden {
+    display: none !important;
+}
+
+.fav-card-fade-in {
+    animation: favCardFadeIn 0.4s ease forwards;
+}
+
+@keyframes favCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
